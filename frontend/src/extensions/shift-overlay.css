@@ -1,0 +1,5 @@
+/* shift-overlay.css */
+/* Non-invasive: only adds a class, does not change existing styles */
+.overlay-grey {
+  background: #E9ECEF !important; /* must override inline background */
+}

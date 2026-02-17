@@ -1,0 +1,24 @@
+{
+  email off
+  admin off
+}
+
+# Если домен задан — Caddy сам включит HTTPS.
+# Если домена нет (APP_DOMAIN пустой) — слушаем только HTTP по :80.
+{$APP_DOMAIN} {
+  encode gzip
+
+  @api path /api/* /socket.io/*
+  reverse_proxy @api api:3000
+
+  reverse_proxy web:80
+}
+
+:80 {
+  encode gzip
+
+  @api path /api/* /socket.io/*
+  reverse_proxy @api api:3000
+
+  reverse_proxy web:80
+}

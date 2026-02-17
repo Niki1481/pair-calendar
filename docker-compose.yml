@@ -1,0 +1,47 @@
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - APP_DOMAIN=${APP_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+      - web
+
+  api:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - BASE_URL=${BASE_URL}
+      - APP_DOMAIN=${APP_DOMAIN}
+      - DATA_DIR=/data
+      - SQLITE_PATH=/data/db/app.db
+      - AUTH_SALT=${AUTH_SALT}
+      - INVITE_SEED=${INVITE_SEED}
+      - VAPID_PUBLIC_KEY=${VAPID_PUBLIC_KEY}
+      - VAPID_PRIVATE_KEY=${VAPID_PRIVATE_KEY}
+      - TZ=Europe/Moscow
+    volumes:
+      - ./data:/data
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_BASE=${BASE_URL}
+        - VITE_APP_NAME=Календарь для двоих
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

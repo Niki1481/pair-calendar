@@ -1,0 +1,108 @@
+:root{
+  --bg:#F6F7FB;
+  --card:#FFFFFF;
+  --text:#1F2A2E;
+  --muted:#6B7A86;
+  --line:#E6E9EF;
+  --green:#CFEBDD;
+  --red:#D94A4A;
+  --blue:#2F6FED;
+  --pink:#E85AA7;
+  --accent:#4E7D6A;
+  --shadow: 0 10px 28px rgba(20,30,40,.08);
+}
+
+*{ box-sizing:border-box; }
+html, body { height:100%; }
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family: "Marck Script", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.container{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  padding:16px;
+}
+
+.row{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.space{ justify-content:space-between; }
+.title{
+  font-size: 34px;
+  text-align:center;
+  margin: 6px 0 12px;
+  color: var(--accent);
+}
+
+.subtle{ color:var(--muted); font-size:18px; }
+
+.btn{
+  border:0;
+  border-radius:14px;
+  padding:10px 14px;
+  font-size:18px;
+  cursor:pointer;
+  color:white;
+  box-shadow: 0 10px 18px rgba(0,0,0,.08);
+}
+.btn:active{ transform: translateY(1px); }
+.btn-green{ background: var(--accent); }
+.btn-blue{ background: var(--blue); }
+.btn-pink{ background: var(--pink); }
+.btn-gray{ background: #7C8A96; }
+.btn-red{ background: var(--red); }
+
+.input, .textarea, .select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  font-size:18px;
+  background:white;
+  color:var(--text);
+  font-family: inherit;
+}
+.textarea{ min-height: 90px; resize: vertical; }
+
+.hr{ height:1px; background:var(--line); margin:14px 0; }
+
+.badge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:16px;
+  border:1px solid var(--line);
+  background:#FAFBFE;
+}
+
+.note{
+  border-radius:16px;
+  padding:12px;
+  border:1px solid var(--line);
+  background:#FBFCFF;
+}
+.noteTitle{ font-size:22px; margin:0 0 6px; }
+.noteDesc{ margin:0; font-size:18px; color:var(--text); }
+.noteMeta{ margin-top:8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+
+.pill{
+  padding:6px 10px;
+  border-radius:999px;
+  color:white;
+  font-size:16px;
+}
+
+.pill-blue{ background: var(--blue); }
+.pill-pink{ background: var(--pink); }
+
+small{ color:var(--muted); }
